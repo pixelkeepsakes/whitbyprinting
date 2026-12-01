@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whitby Photo &amp; Poster Printing</title>
-<meta name="description" content="Photo prints, posters, memorial and wedding printing, and short-run flyers in Whitby, Ontario. Prints up to 17x22 inches. Pickup by appointment or local delivery.">
+<meta name="description" content="Last-minute printing in Whitby, Ontario: documents, certificates, signs, cards, photo prints and posters up to 17x22 inches on quality paper. Wedding and memorial printing. Booklets and comic books coming soon. Pickup by appointment or local delivery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -115,6 +115,8 @@ p { margin: 0; }
 
 /* Price lists */
 main .wrap { padding-block: 24px 56px; }
+.min-note { margin: 8px 0 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; }
+.min-note b { font-weight: 700; }
 .cat { padding-block: 32px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
 .cat:last-of-type { border-bottom: 0; }
 .cat-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
@@ -124,6 +126,16 @@ main .wrap { padding-block: 24px 56px; }
 .cat .intro { color: var(--muted); max-width: 64ch; margin: -6px 0 16px; }
 
 .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+
+/* Choices that don't change the price (booklets) */
+.specs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 18px; align-items: center; margin: 0 0 18px; }
+.specs dt { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.specs dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.specs .spec-size { font-family: var(--mono); font-weight: 500; }
+.specs .spec-or { color: var(--muted); font-size: var(--step--1); }
+.specs dd:first-of-type { gap: 6px 10px; }
+.specs .paper .tip { left: 0; right: auto; }
+.specs dd.papers { gap: 6px; }
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -133,6 +145,7 @@ main .wrap { padding-block: 24px 56px; }
   border-bottom: 1px dotted var(--line);
 }
 .row .name { min-width: 0; }
+.row .paper-cell { display: flex; flex-wrap: wrap; gap: 6px; }
 .row .name strong { font-weight: 700; }
 .row .size { font-family: var(--mono); font-weight: 500; margin-right: 6px; }
 .row .note { display: block; color: var(--muted); font-size: var(--step--1); }
@@ -193,9 +206,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px; }
   .sheet { max-width: 340px; margin-inline: auto; width: calc(100% - 24px); }
   .papers, .steps, .contact { grid-template-columns: minmax(0, 1fr); }
+  .cat-head { flex-direction: column; align-items: flex-start; }
   .row { grid-template-columns: minmax(0, 1fr) auto; }
-  .row .paper-cell { grid-column: 1; grid-row: 2; }
-  .row .price { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .row .paper-cell { grid-column: 1 / -1; grid-row: 2; }
+  .row .price { grid-column: 2; grid-row: 1; align-self: start; }
 }
 </style>
 </head>
@@ -211,17 +225,17 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
   <div class="wrap">
     <div>
       <p class="eyebrow">Local print studio · Whitby, ON</p>
-      <h1>Photos and posters, printed <em>here in Whitby.</em></h1>
-      <p class="lede">Send a photo from your phone and get it printed as an enlargement up to 17×22 inches, or print posters for birthdays, events, school projects and community notices. We also print memorial photos and service programs, wedding and shower photos, and short runs of colour flyers and documents.</p>
+      <h1>Last-minute printing, <em>done right.</em></h1>
+      <p class="lede">Documents, certificates, cards, photos and posters up to 17×22, printed on quality paper here in Whitby. Send whatever you have, even a phone photo or a messy file, and we'll make it print right.</p>
       <ul class="facts">
+        <li>Small jobs from <b>$5</b></li>
+        <li>Same-day by arrangement</li>
         <li>Prints up to <b>17×22 in</b></li>
         <li>Canon imagePROGRAF PRO-1100, <b>12 inks</b></li>
-        <li>Same-day by arrangement</li>
-        <li>Photo prints from <b>$4</b></li>
       </ul>
       <div class="cta-row">
         <a class="btn primary" href="#contact">Get in touch</a>
-        <a class="btn ghost" href="#photos">See prices</a>
+        <a class="btn ghost" href="#documents">See prices</a>
       </div>
     </div>
 
@@ -247,11 +261,12 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
 
 <nav class="jump" aria-label="Sections">
   <div class="wrap">
+    <a href="#documents">Documents</a>
+    <a href="#cards">Cards, signs &amp; certificates</a>
     <a href="#photos">Photo prints</a>
     <a href="#posters">Posters</a>
-    <a href="#memorial">Memorial</a>
-    <a href="#weddings">Weddings &amp; showers</a>
-    <a href="#flyers">Flyers &amp; documents</a>
+    <a href="#booklets">Booklets</a>
+    <a href="#events">Weddings &amp; memorials</a>
     <a href="#upscaling">Upscaling</a>
     <a href="#papers">Our papers</a>
     <a href="#pickup">Pickup &amp; delivery</a>
@@ -262,12 +277,35 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
 <main>
   <div class="wrap">
 
+    <p class="min-note">Every order is <b>$5 minimum</b>. Mix anything to get there.</p>
+
+    <section class="cat" id="documents">
+      <div class="cat-head"><h2>Documents</h2><p class="from">from <b>$1</b></p></div>
+      <p class="intro">All letter size (8.5×11). Tell us what it's for and we'll match the paper. Each printed side counts as a page.</p>
+      <ul class="list">
+        <li class="row"><span class="name"><strong>Everyday documents</strong> · words only<span class="note">Forms, medical documents, letters, homework. One or both sides.</span></span><span class="paper-cell"><a class="paper" href="#hammermill">Hammermill 32 lb</a></span><span class="price">$1<small>per page</small></span></li>
+        <li class="row"><span class="name"><strong>Premium pages</strong> · words or pictures<span class="note">Resumes, school projects, handouts, mini posters. Soft and textured, or stiff and smooth.</span></span><span class="paper-cell"><a class="paper" href="#mohawk">Mohawk Superfine</a> <a class="paper" href="#heavyweight">Heavyweight Matte</a></span><span class="price">$3<small>per page</small></span></li>
+      </ul>
+    </section>
+
+    <section class="cat" id="cards">
+      <div class="cat-head"><h2>Cards, signs &amp; certificates</h2><p class="from">from <b>$3</b></p></div>
+      <p class="intro">Printed on thick Mohawk cardstock that stands up and lasts. Envelopes not included.</p>
+      <ul class="list">
+        <li class="row"><span class="name"><span class="size">8.5×11</span>Certificate or award<span class="note">For teachers, coaches and workplaces</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$4<small>each</small></span></li>
+        <li class="row"><span class="name"><span class="size">8.5×11</span>Sign<span class="note">Table signs, price signs, a menu at a booth</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$4<small>each</small></span></li>
+        <li class="row"><span class="name">Table tent<span class="note">Folded from a letter sheet so it stands on its own. "Reserved", table numbers</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$4<small>each</small></span></li>
+        <li class="row"><span class="name"><span class="size">11×17</span>Sign<span class="note">Bigger signs and menus</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$8<small>each</small></span></li>
+        <li class="row"><span class="name"><span class="size">5×7</span>Invitation<span class="note">Flat card. Fits a standard A7 envelope</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$3<small>each</small></span></li>
+        <li class="row"><span class="name"><span class="size">4.25×5.5</span>Folded card<span class="note">Thank-you, birthday and note cards. Fits a standard A2 envelope</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$3<small>each</small></span></li>
+      </ul>
+    </section>
+
     <section class="cat" id="photos">
       <div class="cat-head"><h2>Photo prints &amp; enlargements</h2><p class="from">from <b>$4</b></p></div>
       <ul class="list">
         <li class="row"><span class="name"><span class="size">5×7</span>Photo print</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$4</span></li>
-        <li class="row"><span class="name"><span class="size">8×10</span>Photo print</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$8</span></li>
-        <li class="row"><span class="name"><span class="size">8×10</span>Photo print</span><span class="paper-cell"><a class="paper" href="#matte">Matte</a></span><span class="price">$8</span></li>
+        <li class="row"><span class="name"><span class="size">8×10</span>Photo print</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a> <a class="paper" href="#matte">Matte</a></span><span class="price">$8</span></li>
         <li class="row"><span class="name"><span class="size">11×14</span>Photo print</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$15</span></li>
         <li class="row"><span class="name"><span class="size">16×20</span>Enlargement<span class="badge">Free upscaling</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$30</span></li>
         <li class="row"><span class="name"><span class="size">17×22</span>Enlargement<span class="badge">Free upscaling</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$35</span></li>
@@ -285,41 +323,36 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
       </ul>
     </section>
 
-    <section class="cat" id="memorial">
-      <div class="cat-head"><h2>Memorial printing</h2><p class="from">from <b>$2.50</b> each</p></div>
-      <p class="intro">Photos and programs for a celebration of life, printed locally and quickly. A proof is sent for approval before anything is printed.</p>
+    <section class="cat" id="booklets">
+      <div class="cat-head"><h2>Booklets &amp; comic books<span class="badge">Coming soon</span></h2><p class="from">from <b>$36</b></p></div>
+      <p class="intro">Comic books, zines and booklets, printed in full colour, folded and sewn by hand with linen thread. No staples. Every printed page counts, including the cover. Setting up your files is included.</p>
+      <dl class="specs">
+        <dt>Size</dt>
+        <dd><span class="spec-size">8.5×11</span><span class="spec-or">or</span><span class="spec-size">8.5×8.5 square</span></dd>
+        <dt>Inside</dt>
+        <dd class="papers"><a class="paper" href="#mohawk">Mohawk Superfine</a></dd>
+        <dt>Cover</dt>
+        <dd class="papers"><a class="paper" href="#mohawk">Mohawk Superfine</a><a class="paper" href="#mohawkcover">Mohawk Cover</a></dd>
+      </dl>
       <ul class="list">
-        <li class="row"><span class="name"><span class="size">16×20</span>Easel photo<span class="badge">Free upscaling</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$30</span></li>
-        <li class="row"><span class="name"><span class="size">5×7</span>Table photo</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$4</span></li>
-        <li class="row"><span class="name"><span class="size">8×10</span>Table photo</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$8</span></li>
-        <li class="row"><span class="name"><span class="size">8.5×11</span>Folded service program<span class="note">Minimum 15</span></span><span class="paper-cell"><a class="paper" href="#mohawk">Mohawk Superfine</a></span><span class="price">$2.50<small>each</small></span></li>
-        <li class="row"><span class="name"><span class="size">11×17</span>4-page booklet program<span class="note">Folds to 8.5×11. Minimum 12</span></span><span class="paper-cell"><a class="paper" href="#mohawk">Mohawk Superfine</a></span><span class="price">$4<small>each</small></span></li>
+        <li class="row"><span class="name"><span class="size">8</span>pages</span><span class="paper-cell"></span><span class="price">$36</span></li>
+        <li class="row"><span class="name"><span class="size">12</span>pages</span><span class="paper-cell"></span><span class="price">$44</span></li>
+        <li class="row"><span class="name"><span class="size">16</span>pages</span><span class="paper-cell"></span><span class="price">$52</span></li>
+        <li class="row"><span class="name"><span class="size">20</span>pages</span><span class="paper-cell"></span><span class="price">$60</span></li>
       </ul>
     </section>
 
-    <section class="cat" id="weddings">
-      <div class="cat-head"><h2>Weddings &amp; showers</h2><p class="from">from <b>$2</b> each</p></div>
-      <p class="intro">Photos, signs, programs and menus for weddings, bridal and baby showers, and milestone birthdays.</p>
+    <section class="cat" id="events">
+      <div class="cat-head"><h2>Weddings &amp; memorials</h2><p class="from">from <b>$2</b> each</p></div>
+      <p class="intro">Easel photos, table photos, signs and programs for weddings, showers and celebrations of life. Programs get a proof to approve before anything is printed.</p>
       <ul class="list">
-        <li class="row"><span class="name"><span class="size">16×20</span>Couple or engagement photo<span class="badge">Free upscaling</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$30</span></li>
+        <li class="row"><span class="name"><span class="size">16×20</span>Easel photo<span class="badge">Free upscaling</span><span class="note">Memorial, couple or engagement portrait</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$30</span></li>
         <li class="row"><span class="name"><span class="size">17×22</span>Welcome sign or seating chart<span class="badge">Free upscaling</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$35</span></li>
         <li class="row"><span class="name"><span class="size">5×7</span>Table photo</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$4</span></li>
         <li class="row"><span class="name"><span class="size">8×10</span>Table photo</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$8</span></li>
         <li class="row"><span class="name"><span class="size">8.5×11</span>Folded program<span class="note">Minimum 15</span></span><span class="paper-cell"><a class="paper" href="#mohawk">Mohawk Superfine</a></span><span class="price">$2.50<small>each</small></span></li>
+        <li class="row"><span class="name"><span class="size">11×17</span>4-page booklet program<span class="note">Folds to 8.5×11. Minimum 12</span></span><span class="paper-cell"><a class="paper" href="#mohawk">Mohawk Superfine</a></span><span class="price">$4<small>each</small></span></li>
         <li class="row"><span class="name"><span class="size">8.5×11</span>Menu<span class="note">Minimum 15</span></span><span class="paper-cell"><a class="paper" href="#mohawk">Mohawk Superfine</a></span><span class="price">$2<small>each</small></span></li>
-      </ul>
-    </section>
-
-    <section class="cat" id="flyers">
-      <div class="cat-head"><h2>Flyers, documents &amp; small posters</h2><p class="from">from <b>$0.75</b> each</p></div>
-      <p class="intro">Short runs in full colour, all 8.5×11.</p>
-      <ul class="list">
-        <li class="row"><span class="name">Colour flyers<span class="note">Minimum 60</span></span><span class="paper-cell"><a class="paper" href="#heavyweight">Heavyweight Matte</a></span><span class="price">$1.25<small>each</small></span></li>
-        <li class="row"><span class="name">Premium flyers on fine paper<span class="note">Minimum 30</span></span><span class="paper-cell"><a class="paper" href="#mohawk">Mohawk Superfine</a></span><span class="price">$1.75<small>each</small></span></li>
-        <li class="row"><span class="name">Colour documents and handouts<span class="note">Minimum 40</span></span><span class="paper-cell"><a class="paper" href="#heavyweight">Heavyweight Matte</a></span><span class="price">$1<small>per page</small></span></li>
-        <li class="row"><span class="name">Event and community posters<span class="note">Minimum 20</span></span><span class="paper-cell"><a class="paper" href="#heavyweight">Heavyweight Matte</a></span><span class="price">$2.50<small>each</small></span></li>
-        <li class="row"><span class="name">School project prints<span class="note">Minimum 15</span></span><span class="paper-cell"><a class="paper" href="#heavyweight">Heavyweight Matte</a></span><span class="price">$3<small>each</small></span></li>
-        <li class="row"><span class="name">Letterhead<span class="note">Minimum 50</span></span><span class="paper-cell"><a class="paper" href="#mohawk">Mohawk Superfine</a></span><span class="price">$0.75<small>per sheet</small></span></li>
       </ul>
     </section>
 
@@ -334,7 +367,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
 
     <section class="cat" id="papers">
       <div class="cat-head"><h2>Our papers</h2></div>
-      <p class="intro">You don't need to know paper to order. Tell us what the print is for and we'll recommend one. Here are the full details if you'd like them.</p>
+      <p class="intro">You don't need to know paper to order. Tell us what the print is for and we'll pick the right one. Here are the full details if you'd like them.</p>
       <div class="papers">
         <article class="pcard" id="lustre">
           <h3>Canon Pro Luster LU-101 <span class="tag">Lustre</span></h3>
@@ -350,19 +383,33 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
           <p class="use">Used for 8×10 photo prints when you'd like no shine at all.</p>
           <a class="back" href="#photos">Back to prices</a>
         </article>
-        <article class="pcard" id="mohawk">
-          <h3>Mohawk Superfine Eggshell <span class="tag">Mohawk Superfine</span></h3>
-          <p class="spec">80 lb text · 118 gsm · white · uncoated</p>
-          <p class="plain">Premium fine paper with a soft, slightly textured feel. Quality stationery weight, not cardstock.</p>
-          <p class="use">Used for programs, menus, premium flyers and letterhead.</p>
-          <a class="back" href="#memorial">Back to prices</a>
+        <article class="pcard" id="hammermill">
+          <h3>Hammermill Premium Color Copy <span class="tag">Hammermill 32 lb</span></h3>
+          <p class="spec">32 lb · 120 gsm · 100 bright</p>
+          <p class="plain">Smooth, bright document paper, noticeably heavier than the 20 lb paper most home printers use. Prints cleanly on both sides.</p>
+          <p class="use">Used for everyday documents: forms, medical documents, letters and homework.</p>
+          <a class="back" href="#documents">Back to prices</a>
         </article>
         <article class="pcard" id="heavyweight">
           <h3>HP HeavyWeight Matte Project Paper <span class="tag">Heavyweight Matte</span></h3>
           <p class="spec">40 lb · 150 gsm</p>
           <p class="plain">Smooth matte paper, about twice the weight of standard copy paper.</p>
-          <p class="use">Used for colour flyers, documents, small posters and school projects.</p>
-          <a class="back" href="#flyers">Back to prices</a>
+          <p class="use">Used for premium pages that need to be sturdy: school projects, mini posters and anything going on a wall.</p>
+          <a class="back" href="#documents">Back to prices</a>
+        </article>
+        <article class="pcard" id="mohawk">
+          <h3>Mohawk Superfine Eggshell Text <span class="tag">Mohawk Superfine</span></h3>
+          <p class="spec">80 lb text · 118 gsm · white · uncoated</p>
+          <p class="plain">Premium fine paper with a soft, slightly textured feel. Quality stationery weight, not cardstock.</p>
+          <p class="use">Used for premium pages like resumes, cover letters and handouts, plus booklet pages, programs and menus.</p>
+          <a class="back" href="#booklets">Back to prices</a>
+        </article>
+        <article class="pcard" id="mohawkcover">
+          <h3>Mohawk Superfine Eggshell Cover <span class="tag">Mohawk Cover</span></h3>
+          <p class="spec">80 lb cover · 216 gsm · white · uncoated</p>
+          <p class="plain">Premium fine paper with a soft, slightly textured feel, in a thick cardstock weight that stands up on its own.</p>
+          <p class="use">Used for certificates, signs, table tents, cards, invitations and booklet covers.</p>
+          <a class="back" href="#cards">Back to prices</a>
         </article>
       </div>
     </section>
@@ -370,7 +417,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
     <section class="cat" id="how">
       <div class="cat-head"><h2>How ordering works</h2></div>
       <ol class="steps">
-        <li><b>Send your photo or file</b><p>A photo straight from your phone is fine. Tell us the size and what it's for.</p></li>
+        <li><b>Send your photo or file</b><p>A photo from your phone, a PDF, a Word file: whatever you have is fine. Tell us the size and what it's for.</p></li>
         <li><b>We confirm the details</b><p>We check your file, recommend a paper, and confirm the price. Programs get a proof to approve first.</p></li>
         <li><b>Pick up or get it delivered</b><p>Pick up in Whitby by appointment, or choose local delivery.</p></li>
       </ol>
@@ -410,8 +457,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
     var tips = {
       lustre: ["Canon Pro Luster LU-101", "255 gsm, 10.2 mil. Thick professional photo paper with a soft sheen that cuts glare."],
       matte: ["Canon Pro Premium Matte PM-101", "210 gsm, 12.2 mil. Thick, glare-free professional photo paper."],
-      mohawk: ["Mohawk Superfine Eggshell", "80 lb text (118 gsm), white, uncoated. Soft, slightly textured fine paper. Stationery weight, not cardstock."],
-      heavyweight: ["HP HeavyWeight Matte Project Paper", "40 lb (150 gsm). Smooth matte, about twice the weight of copy paper."]
+      hammermill: ["Hammermill Premium Color Copy", "32 lb (120 gsm), 100 bright. Smooth document paper, heavier than home printer paper. Prints cleanly on both sides."],
+      heavyweight: ["HP HeavyWeight Matte Project Paper", "40 lb (150 gsm). Smooth matte, about twice the weight of copy paper."],
+      mohawk: ["Mohawk Superfine Eggshell Text", "80 lb text (118 gsm), white, uncoated. Soft, slightly textured fine paper. Stationery weight, not cardstock."],
+      mohawkcover: ["Mohawk Superfine Eggshell Cover", "80 lb cover (216 gsm), white, uncoated. Premium fine paper with a soft, slightly textured feel, in a thick cardstock weight."]
     };
     document.querySelectorAll("a.paper").forEach(function (a) {
       var key = a.getAttribute("href").slice(1);
