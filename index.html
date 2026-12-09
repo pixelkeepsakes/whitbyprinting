@@ -111,7 +111,10 @@ p { margin: 0; }
 
 /* Section nav */
 .jump { border-block: 1px solid var(--line); background: var(--surface); }
-.jump .wrap { display: flex; gap: 6px 18px; flex-wrap: wrap; padding-block: 12px; font-size: var(--step--1); }
+.jump { position: relative; }
+.jump .wrap { display: flex; align-items: center; gap: 22px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding-block: 12px; font-size: var(--step--1); }
+.jump .wrap::-webkit-scrollbar { display: none; }
+.jump .info { display: flex; gap: 22px; margin-left: auto; padding-left: 22px; border-left: 1px solid var(--line); }
 .jump a { text-decoration: none; color: var(--muted); }
 .jump a:hover { color: var(--ink); text-decoration: underline; }
 
@@ -126,6 +129,7 @@ main .wrap { padding-block: 24px 56px; }
 .cat .from { font-size: var(--step--1); color: var(--muted); }
 .cat .from b { font-family: var(--mono); color: var(--ink); font-weight: 500; }
 .cat .intro { color: var(--muted); max-width: 64ch; margin: -6px 0 16px; }
+.cat .intro b { color: var(--ink); }
 
 .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 
@@ -159,7 +163,7 @@ main .wrap { padding-block: 24px 56px; }
 .anchor { display: block; position: relative; top: -16px; visibility: hidden; }
 .ptable { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .prow { display: grid; grid-template-columns: minmax(0, 1fr) 8rem 9rem; gap: 4px 16px; align-items: baseline; padding: 12px 2px; border-bottom: 1px dotted var(--line); }
-.prow.head { align-items: center; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.prow.head { align-items: end; padding-block: 10px; border-bottom: 1px solid var(--line); }
 .prow.head .sz { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .prow .size { font-family: var(--mono); font-weight: 500; }
 .prow .note { display: block; color: var(--muted); font-size: var(--step--1); margin-top: 4px; }
@@ -172,6 +176,55 @@ main .wrap { padding-block: 24px 56px; }
 .prow .paper, .prow .badge { font-family: var(--body); }
 .prow .alt { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 6px; font-family: var(--body); font-weight: 400; font-size: var(--step--1); color: var(--muted); }
 .prow .paper .tip { text-align: left; }
+
+.prow.head .colname { font-family: var(--body); font-weight: 700; font-size: 0.95rem; color: var(--ink); text-align: right; line-height: 1.2; }
+.prow a.alt { text-decoration: underline; text-underline-offset: 2px; }
+.tnote { margin-top: 14px; font-size: var(--step--1); color: var(--muted); line-height: 1.5; scroll-margin-top: 16px; }
+.tnote b { color: var(--ink); }
+.tchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+/* Our papers: group label on the left, papers listed on the right */
+.pgrp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 28px 0; border-top: 1px solid var(--line); }
+.pgrp:first-child { border-top: 0; padding-top: 4px; }
+.pgrp-head { align-self: start; }
+.pgrp-head h3 { font-size: var(--step-1); font-weight: 800; font-stretch: 105%; }
+.pgrp-head p { margin-top: 8px; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+.pcard { padding: 16px 0; border-top: 1px dotted var(--line); scroll-margin-top: 24px; transition: background-color .3s, box-shadow .3s; }
+.plist .pcard:first-child { border-top: 0; padding-top: 0; }
+.pcard:target { background: var(--chip); box-shadow: 0 0 0 12px var(--chip); border-radius: 2px; }
+.pc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
+.pc-top h4 { margin: 0; font-size: var(--step-0); font-weight: 800; font-stretch: 105%; }
+.pcard .tag { flex-shrink: 0; white-space: nowrap; font-family: var(--body); font-size: var(--step--1); font-weight: 700; color: var(--cyan); background: var(--chip); padding: 1px 8px; border-radius: 999px; }
+.pcard .spec { margin-top: 4px; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+.pcard .plain { margin-top: 6px; }
+.pcard .use { margin-top: 6px; font-size: var(--step--1); color: var(--muted); }
+.pcard .back { margin-left: 4px; white-space: nowrap; color: var(--muted); }
+
+/* Our papers on wider screens: full-width group headings, papers two across,
+   each paper's name, weights, description and "used for" lined up row by row */
+@media (min-width: 761px) {
+  .pgrp-head h3 { font-size: 1.4rem; }
+  .pgrp-head p { max-width: 62ch; }
+  .plist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; row-gap: 0; }
+  .plist .pcard { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 6px; padding: 18px 0; }
+  .plist .pcard:nth-child(-n+2) { border-top: 0; padding-top: 4px; }
+  .plist .pcard:only-child { grid-column: 1 / -1; }
+  .plist .pcard > * { margin: 0; }
+  .pcard .pc-top { grid-row: 1; }
+  .pcard .spec { grid-row: 2; }
+  .pcard .plain { grid-row: 3; }
+  .pcard .use { grid-row: 4; }
+  .pcard .back { margin-left: 0; }
+}
+
+/* Quantity discounts */
+.qty { margin-top: 20px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; scroll-margin-top: 16px; }
+.qty-title { font-size: var(--step-1); font-weight: 800; font-stretch: 105%; }
+.qty-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.qty-list li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.qty-list .n { font-size: var(--step--1); color: var(--muted); }
+.qty-list .off { font-family: var(--mono); font-weight: 500; font-size: var(--step-1); color: var(--accent); }
+.qty-note { margin-top: 12px; font-size: var(--step--1); color: var(--muted); }
 
 /* Paper chips */
 .paper {
@@ -196,14 +249,6 @@ main .wrap { padding-block: 24px 56px; }
 
 /* Papers section */
 .papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.pcard { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; scroll-margin-top: 16px; transition: box-shadow .3s, border-color .3s; }
-.pcard:target { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--chip); }
-.pcard h3 { font-size: var(--step-1); font-weight: 800; font-stretch: 105%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.pcard h3 .tag { font-family: var(--body); font-size: var(--step--1); font-weight: 700; color: var(--cyan); background: var(--chip); padding: 1px 8px; border-radius: 999px; }
-.pcard .spec { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
-.pcard .plain { margin-top: 8px; }
-.pcard .use { margin-top: 10px; font-size: var(--step--1); color: var(--muted); }
-.pcard .back { display: inline-block; margin-top: 12px; font-size: var(--step--1); color: var(--muted); }
 
 /* Steps */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
@@ -232,6 +277,12 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
   .row .price { grid-column: 2; grid-row: 1; align-self: start; }
   .prow { grid-template-columns: minmax(0, 1fr) 5.5rem 7rem; gap: 4px 10px; }
   .prow .badge { display: table; margin: 4px 0 0; }
+  .qty-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .qty-list li { flex-direction: row; justify-content: space-between; align-items: baseline; }
+  .pgrp { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 24px 0; }
+  .jump .wrap { flex-wrap: wrap; overflow: visible; white-space: normal; gap: 8px 18px; }
+  .jump a { white-space: nowrap; }
+  .jump .info { flex-basis: 100%; gap: 18px; margin-left: 0; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--line); }
 }
 </style>
 </head>
@@ -253,7 +304,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
         <li>Small jobs from <b>$5</b></li>
         <li>Same-day by arrangement</li>
         <li>Prints up to <b>17×22 in</b></li>
-        <li>Gallery-quality <b>12-ink</b> printer</li>
+        <li><b>Canon PRO-1100</b>, 12 pigment inks</li>
       </ul>
       <div class="cta-row">
         <a class="btn primary" href="#contact">Get in touch</a>
@@ -284,15 +335,16 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
 <nav class="jump" aria-label="Sections">
   <div class="wrap">
     <a href="#documents">Documents</a>
-    <a href="#cards">Cards, signs &amp; certificates</a>
-    <a href="#photos">Photo &amp; fine art prints</a>
-    <a href="#posters">Posters</a>
+    <a href="#cards">Signs &amp; stationery</a>
+    <a href="#photos">Prints</a>
     <a href="#booklets">Books</a>
     <a href="#events">Weddings &amp; memorials</a>
     <a href="#upscaling">Upscaling</a>
-    <a href="#papers">Our papers</a>
-    <a href="#pickup">Pickup &amp; delivery</a>
-    <a href="#contact">Contact</a>
+    <span class="info">
+      <a href="#papers">Papers</a>
+      <a href="#pickup">Pickup &amp; delivery</a>
+      <a href="#contact">Contact</a>
+    </span>
   </div>
 </nav>
 
@@ -300,6 +352,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
   <div class="wrap">
 
     <p class="min-note">Every order is <b>$5 minimum</b>. Mix anything to get there.</p>
+    <p class="min-note">Ordering 5 or more prints? <a href="#discounts"><b>Save up to 20%</b></a>.</p>
 
     <section class="cat" id="documents">
       <div class="cat-head"><h2>Documents</h2><p class="from">from <b>$1</b></p></div>
@@ -311,43 +364,46 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
     </section>
 
     <section class="cat" id="cards">
-      <div class="cat-head"><h2>Cards, signs &amp; certificates</h2><p class="from">from <b>$3</b></p></div>
+      <div class="cat-head"><h2>Signs &amp; stationery</h2><p class="from">from <b>$3</b></p></div>
       <p class="intro">Printed on thick Mohawk cardstock that stands up and lasts. Envelopes not included.</p>
       <ul class="list">
-        <li class="row"><span class="name"><span class="size">8.5×11</span>Certificate or award<span class="note">For teachers, coaches and workplaces</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$4<small>each</small></span></li>
         <li class="row"><span class="name"><span class="size">8.5×11</span>Sign<span class="note">Table signs, price signs and menus at a market booth</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$4<small>each</small></span></li>
-        <li class="row"><span class="name">Table tent<span class="note">"Reserved" signs and table numbers. Folded from a letter sheet so it stands on its own</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$4<small>each</small></span></li>
         <li class="row"><span class="name"><span class="size">11×17</span>Sign<span class="note">Bigger signs and menus</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$8<small>each</small></span></li>
+        <li class="row"><span class="name">Table tent<span class="note">"Reserved" signs and table numbers. Folded from a letter sheet so it stands on its own</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$4<small>each</small></span></li>
         <li class="row"><span class="name"><span class="size">5×7</span>Invitation<span class="note">Birthday, party and event invitations. Flat card. Fits a standard A7 envelope</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$3<small>each</small></span></li>
         <li class="row"><span class="name"><span class="size">4.25×5.5</span>Folded card<span class="note">Thank-you, birthday and note cards. Fits a standard A2 envelope</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$3<small>each</small></span></li>
+        <li class="row"><span class="name"><span class="size">8.5×11</span>Certificate or award<span class="note">For teachers, coaches and workplaces</span></span><span class="paper-cell"><a class="paper" href="#mohawkcover">Mohawk Cover</a></span><span class="price">$4<small>each</small></span></li>
       </ul>
     </section>
 
     <section class="cat" id="photos">
       <span id="fineart" class="anchor"></span>
-      <div class="cat-head"><h2>Photo prints &amp; fine art giclée</h2><p class="from">from <b>$4</b></p></div>
-      <p class="intro">Gallery-quality prints on a Canon imagePROGRAF PRO-1100 with 12 pigment inks, on your choice of two papers. Lustre is thick professional photo paper with a soft sheen, for everyday photos and wall prints. Cotton Rag is museum-grade giclée on Canson Platine Fibre Rag, 100% cotton with deep, rich blacks, for photographers' best work: landscapes, portraits and night skies. Matte cotton paper for paintings and illustrations is available on request.</p>
+      <span id="posters" class="anchor"></span>
+      <div class="cat-head"><h2>Photo, poster &amp; fine art prints</h2><p class="from">from <b>$4</b></p></div>
+      <p class="intro"><b>Photo:</b> Thick professional Canon photo paper, for everyday photos, wall prints and posters.</p>
+      <p class="intro"><b>Fine art giclée:</b> Museum-grade 100% cotton paper with a smooth satin finish and very deep blacks, like a classic darkroom print. Made for photographers' best work.</p>
+      <p class="intro">Painting or illustration? Ask about matte cotton paper.</p>
       <ul class="ptable">
-        <li class="prow head"><span class="sz">Size</span><span class="p"><a class="paper" href="#lustre">Lustre</a></span><span class="p"><a class="paper" href="#cottonrag">Cotton Rag</a><span class="badge">Coming soon</span></span></li>
-        <li class="prow"><span class="sz"><span class="size">5×7</span></span><span class="p">$4</span><span class="p none">–</span></li>
-        <li class="prow"><span class="sz"><span class="size">8×10</span></span><span class="p">$8<span class="alt">or <a class="paper" href="#matte">Matte</a></span></span><span class="p">$15</span></li>
+        <li class="prow head"><span class="sz">Size</span><span class="p"><span class="colname">Photo</span><a class="paper" href="#lustre">Canon Lustre</a></span><span class="p"><span class="badge">Coming soon</span><span class="colname">Fine art giclée</span><a class="paper" href="#cottonrag">Canson Platine</a></span></li>
+        <li class="prow"><span class="sz"><span class="size">5×7</span></span><span class="p">$4<a class="alt" href="#photochoice">4 paper choices</a></span><span class="p none">–</span></li>
+        <li class="prow"><span class="sz"><span class="size">8×10</span></span><span class="p">$8<a class="alt" href="#photochoice">4 paper choices</a></span><span class="p">$15</span></li>
         <li class="prow"><span class="sz"><span class="size">8×12</span></span><span class="p">$10</span><span class="p">$20</span></li>
         <li class="prow"><span class="sz"><span class="size">11×14</span></span><span class="p">$15</span><span class="p">$28</span></li>
+        <li class="prow"><span class="sz"><span class="size">11×17</span></span><span class="p">$15</span><span class="p none">–</span></li>
         <li class="prow"><span class="sz"><span class="size">12×18</span></span><span class="p">$20</span><span class="p">$38</span></li>
         <li class="prow"><span class="sz"><span class="size">16×20</span><span class="badge">Free upscaling</span></span><span class="p">$30</span><span class="p">$48</span></li>
         <li class="prow"><span class="sz"><span class="size">17×22</span><span class="badge">Free upscaling</span></span><span class="p">$35</span><span class="p none">–</span></li>
       </ul>
-    </section>
-
-    <section class="cat" id="posters">
-      <div class="cat-head"><h2>Posters</h2><p class="from">from <b>$15</b></p></div>
-      <p class="intro">For businesses, events and birthdays. Sharp, rich colour that looks professional. Bring your finished design or photo.</p>
-      <ul class="list">
-        <li class="row"><span class="name"><span class="size">11×17</span>Poster</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$15</span></li>
-        <li class="row"><span class="name"><span class="size">12×18</span>Poster</span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$20</span></li>
-        <li class="row"><span class="name"><span class="size">16×20</span>Poster<span class="badge">Free upscaling</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$30</span></li>
-        <li class="row"><span class="name"><span class="size">17×22</span>Poster<span class="badge">Free upscaling</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$35</span></li>
-      </ul>
+      <p class="tnote" id="photochoice"><b>5×7 and 8×10</b> come in your choice of four Canon photo papers, all the same price. Bigger sizes are on Lustre.<span class="tchips"><a class="paper" href="#lustre">Lustre</a> <a class="paper" href="#glossy">Glossy</a> <a class="paper" href="#semigloss">Semi-gloss</a> <a class="paper" href="#matte">Matte</a></span></p>
+      <div class="qty" id="discounts">
+        <p class="qty-title">Order more, pay less</p>
+        <ul class="qty-list">
+          <li><span class="n">5–9 prints</span><span class="off">10% off</span></li>
+          <li><span class="n">10–24 prints</span><span class="off">15% off</span></li>
+          <li><span class="n">25 or more</span><span class="off">20% off</span></li>
+        </ul>
+        <p class="qty-note">Counts every print in your order, any mix of sizes and papers, including wedding photos and signs.</p>
+      </div>
     </section>
 
     <section class="cat" id="booklets">
@@ -371,7 +427,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
 
     <section class="cat" id="events">
       <div class="cat-head"><h2>Weddings &amp; memorials</h2><p class="from">from <b>$2</b> each</p></div>
-      <p class="intro">Easel photos, table photos, signs and programs for weddings, showers and celebrations of life. Programs get a proof to approve before anything is printed.</p>
+      <p class="intro">Easel photos, table photos, signs and programs for weddings, showers and celebrations of life. Programs get a proof to approve before anything is printed. Photos and signs get the same <a href="#discounts">quantity discounts</a> as all our prints.</p>
       <ul class="list">
         <li class="row"><span class="name"><span class="size">16×20</span>Easel photo<span class="badge">Free upscaling</span><span class="note">Memorial, couple or engagement portrait</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$30</span></li>
         <li class="row"><span class="name"><span class="size">17×22</span>Welcome sign or seating chart<span class="badge">Free upscaling</span></span><span class="paper-cell"><a class="paper" href="#lustre">Lustre</a></span><span class="price">$35</span></li>
@@ -394,57 +450,79 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
 
     <section class="cat" id="papers">
       <div class="cat-head"><h2>Our papers</h2></div>
-      <p class="intro">You don't need to know paper to order. Tell us what the print is for and we'll pick the right one. Here are the full details if you'd like them.</p>
-      <div class="papers">
-        <article class="pcard" id="lustre">
-          <h3>Canon Pro Luster LU-101 <span class="tag">Lustre</span></h3>
-          <p class="spec">255 gsm · 10.2 mil</p>
-          <p class="plain">Thick professional photo paper with a soft sheen that cuts glare.</p>
-          <p class="use">Used for photo prints, enlargements, posters, easel photos and signs.</p>
-          <a class="back" href="#photos">Back to prices</a>
-        </article>
-        <article class="pcard" id="matte">
-          <h3>Canon Pro Premium Matte PM-101 <span class="tag">Matte</span></h3>
-          <p class="spec">210 gsm · 12.2 mil</p>
-          <p class="plain">Thick, glare-free professional photo paper.</p>
-          <p class="use">Used for 8×10 photo prints when you'd like no shine at all.</p>
-          <a class="back" href="#photos">Back to prices</a>
-        </article>
-        <article class="pcard" id="cottonrag">
-          <h3>Canson Infinity Platine Fibre Rag 310 <span class="tag">Cotton Rag</span></h3>
-          <p class="spec">310 gsm · 100% cotton · no optical brighteners</p>
-          <p class="plain">Museum-grade cotton paper with a smooth satin finish and the look of a classic darkroom photo, with very deep blacks.</p>
-          <p class="use">Used for fine art prints.</p>
-          <a class="back" href="#photos">Back to prices</a>
-        </article>
-        <article class="pcard" id="hammermill">
-          <h3>Hammermill Premium Color Copy <span class="tag">Hammermill 32 lb</span></h3>
-          <p class="spec">32 lb · 120 gsm · 100 bright</p>
-          <p class="plain">Smooth, bright document paper, noticeably heavier than the 20 lb paper most home printers use. Prints cleanly on both sides.</p>
-          <p class="use">Used for everyday documents: forms, medical documents, letters and homework.</p>
-          <a class="back" href="#documents">Back to prices</a>
-        </article>
-        <article class="pcard" id="heavyweight">
-          <h3>HP HeavyWeight Matte Project Paper <span class="tag">Heavyweight Matte</span></h3>
-          <p class="spec">40 lb · 150 gsm</p>
-          <p class="plain">Smooth matte paper, about twice the weight of standard copy paper.</p>
-          <p class="use">Used for premium pages that need to be sturdy: school projects, mini posters and anything going on a wall.</p>
-          <a class="back" href="#documents">Back to prices</a>
-        </article>
-        <article class="pcard" id="mohawk">
-          <h3>Mohawk Superfine Eggshell Text <span class="tag">Mohawk Superfine</span></h3>
-          <p class="spec">80 lb text · 118 gsm · white · uncoated</p>
-          <p class="plain">Premium fine paper with a soft, slightly textured feel. Quality stationery weight, not cardstock.</p>
-          <p class="use">Used for premium pages like resumes, cover letters and handouts, plus pages for hand-bound books, programs and menus.</p>
-          <a class="back" href="#booklets">Back to prices</a>
-        </article>
-        <article class="pcard" id="mohawkcover">
-          <h3>Mohawk Superfine Eggshell Cover <span class="tag">Mohawk Cover</span></h3>
-          <p class="spec">80 lb cover · 216 gsm · white · uncoated</p>
-          <p class="plain">Premium fine paper with a soft, slightly textured feel, in a thick cardstock weight that stands up on its own.</p>
-          <p class="use">Used for certificates, signs, table tents, cards, invitations and covers for hand-bound books.</p>
-          <a class="back" href="#cards">Back to prices</a>
-        </article>
+      <div class="pgroups">
+        <div class="pgrp">
+          <div class="pgrp-head"><h3>Photo papers</h3><p>Professional Canon photo papers, for everyday photos, wall prints and posters.</p></div>
+          <div class="plist">
+          <article class="pcard" id="lustre">
+            <div class="pc-top"><h4>Canon Pro Luster LU-101</h4><span class="tag">Lustre</span></div>
+            <p class="spec">255 gsm · 10.2 mil</p>
+            <p class="plain">Thick professional photo paper with a soft sheen that cuts glare.</p>
+            <p class="use">Used for photo prints, enlargements, posters, easel photos and signs. <a class="back" href="#photos">Back to prices</a></p>
+          </article>
+          <article class="pcard" id="glossy">
+            <div class="pc-top"><h4>Canon glossy photo paper</h4><span class="tag">Glossy</span></div>
+            <p class="plain">High-gloss professional photo paper with the most shine and the boldest colour.</p>
+            <p class="use">Used for 5×7 and 8×10 photo prints. <a class="back" href="#photos">Back to prices</a></p>
+          </article>
+          <article class="pcard" id="semigloss">
+            <div class="pc-top"><h4>Canon semi-gloss photo paper</h4><span class="tag">Semi-gloss</span></div>
+            <p class="plain">Professional photo paper with a soft shine, between glossy and lustre.</p>
+            <p class="use">Used for 5×7 and 8×10 photo prints. <a class="back" href="#photos">Back to prices</a></p>
+          </article>
+          <article class="pcard" id="matte">
+            <div class="pc-top"><h4>Canon Pro Premium Matte PM-101</h4><span class="tag">Matte</span></div>
+            <p class="spec">210 gsm · 12.2 mil</p>
+            <p class="plain">Thick, glare-free professional photo paper.</p>
+            <p class="use">Used for 5×7 and 8×10 photo prints when you'd like no shine at all. <a class="back" href="#photos">Back to prices</a></p>
+          </article>
+          </div>
+        </div>
+        <div class="pgrp">
+          <div class="pgrp-head"><h3>Giclée papers</h3><p>Always 100% cotton, the highest standard in paper, for photography and fine art. Acid-free and made to museum standards, so prints last.</p></div>
+          <div class="plist">
+          <article class="pcard" id="cottonrag">
+            <div class="pc-top"><h4>Canson Infinity Platine Fibre Rag 310</h4><span class="tag">Canson Platine</span></div>
+            <p class="spec">310 gsm · 100% cotton · no optical brighteners</p>
+            <p class="plain">Museum-grade cotton paper with a smooth satin finish and the look of a classic darkroom photo, with very deep blacks.</p>
+            <p class="use">Used for fine art giclée prints. <a class="back" href="#photos">Back to prices</a></p>
+          </article>
+          </div>
+        </div>
+        <div class="pgrp">
+          <div class="pgrp-head"><h3>Fine papers</h3><p>Premium uncoated paper, the kind used for art books, invitations and stationery. Acid-free, so it lasts.</p></div>
+          <div class="plist">
+          <article class="pcard" id="mohawk">
+            <div class="pc-top"><h4>Mohawk Superfine Eggshell Text</h4><span class="tag">Mohawk Superfine</span></div>
+            <p class="spec">80 lb text · 118 gsm · white · uncoated</p>
+            <p class="plain">Premium fine paper with a soft, slightly textured feel. Quality stationery weight, not cardstock.</p>
+            <p class="use">Used for premium pages like resumes, cover letters and handouts, plus pages for hand-bound books, programs and menus. <a class="back" href="#booklets">Back to prices</a></p>
+          </article>
+          <article class="pcard" id="mohawkcover">
+            <div class="pc-top"><h4>Mohawk Superfine Eggshell Cover</h4><span class="tag">Mohawk Cover</span></div>
+            <p class="spec">80 lb cover · 216 gsm · white · uncoated</p>
+            <p class="plain">Premium fine paper with a soft, slightly textured feel, in a thick cardstock weight that stands up on its own.</p>
+            <p class="use">Used for certificates, signs, table tents, cards, invitations and covers for hand-bound books. <a class="back" href="#cards">Back to prices</a></p>
+          </article>
+          </div>
+        </div>
+        <div class="pgrp">
+          <div class="pgrp-head"><h3>Everyday papers</h3><p>A step up from home printer paper, for documents, forms and school projects.</p></div>
+          <div class="plist">
+          <article class="pcard" id="hammermill">
+            <div class="pc-top"><h4>Hammermill Premium Color Copy</h4><span class="tag">Hammermill 32 lb</span></div>
+            <p class="spec">32 lb · 120 gsm · 100 bright</p>
+            <p class="plain">Smooth, bright document paper, noticeably heavier than the 20 lb paper most home printers use. Prints cleanly on both sides.</p>
+            <p class="use">Used for everyday documents: forms, medical documents, letters and homework. <a class="back" href="#documents">Back to prices</a></p>
+          </article>
+          <article class="pcard" id="heavyweight">
+            <div class="pc-top"><h4>HP HeavyWeight Matte Project Paper</h4><span class="tag">Heavyweight Matte</span></div>
+            <p class="spec">40 lb · 150 gsm</p>
+            <p class="plain">Smooth matte paper, about twice the weight of standard copy paper.</p>
+            <p class="use">Used for premium pages that need to be sturdy: school projects, mini posters and anything going on a wall. <a class="back" href="#documents">Back to prices</a></p>
+          </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -491,6 +569,8 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
     var tips = {
       lustre: ["Canon Pro Luster LU-101", "255 gsm, 10.2 mil. Thick professional photo paper with a soft sheen that cuts glare."],
       matte: ["Canon Pro Premium Matte PM-101", "210 gsm, 12.2 mil. Thick, glare-free professional photo paper."],
+      glossy: ["Canon glossy photo paper", "High-gloss professional photo paper with the most shine and the boldest colour."],
+      semigloss: ["Canon semi-gloss photo paper", "Professional photo paper with a soft shine, between glossy and lustre."],
       hammermill: ["Hammermill Premium Color Copy", "32 lb (120 gsm), 100 bright. Smooth document paper, heavier than home printer paper. Prints cleanly on both sides."],
       heavyweight: ["HP HeavyWeight Matte Project Paper", "40 lb (150 gsm). Smooth matte, about twice the weight of copy paper."],
       mohawk: ["Mohawk Superfine Eggshell Text", "80 lb text (118 gsm), white, uncoated. Soft, slightly textured fine paper. Stationery weight, not cardstock."],
