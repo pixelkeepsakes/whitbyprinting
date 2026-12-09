@@ -120,7 +120,12 @@ p { margin: 0; }
 
 /* Price lists */
 main .wrap { padding-block: 24px 56px; }
-.min-note { margin: 8px 0 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; }
+/* "Notice me" boxes: white, square, red line down the left side (different from the title boxes on purpose) */
+.min-note, .qty { position: relative; background: var(--surface); }
+.min-note::before, .qty::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 5px; background: var(--accent); }
+.min-note { margin: 8px 0 0; padding: 14px 20px; }
+.min-note p { margin: 0; }
+.min-note p + p { margin-top: 6px; }
 .min-note b { font-weight: 700; }
 .cat { padding-block: 32px; scroll-margin-top: 16px; }
 /* Section title and price sit on a white block, with the red bar pinned to its top-left corner */
@@ -227,10 +232,10 @@ main .wrap { padding-block: 24px 56px; }
 }
 
 /* Quantity discounts */
-.qty { margin-top: 20px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; scroll-margin-top: 16px; }
+.qty { margin-top: 20px; padding: 16px 20px; scroll-margin-top: 16px; }
 .qty-title { font-size: var(--step-1); font-weight: 800; font-stretch: 105%; }
 .qty-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.qty-list li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.qty-list li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--paper); }
 .qty-list .n { font-size: var(--step--1); color: var(--muted); }
 .qty-list .off { font-family: var(--mono); font-weight: 500; font-size: var(--step-1); color: var(--accent); }
 .qty-note { margin-top: 12px; font-size: var(--step--1); color: var(--muted); }
@@ -281,6 +286,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
   .sheet { max-width: 340px; margin-inline: auto; width: calc(100% - 24px); }
   .papers, .steps, .contact { grid-template-columns: minmax(0, 1fr); }
   .cat-head { flex-direction: column; align-items: flex-start; margin-inline: -16px; padding-inline: 16px; }
+  .min-note, .qty { margin-inline: -16px; padding-inline: 16px; }
   .row { grid-template-columns: minmax(0, 1fr) auto; }
   .row .paper-cell { grid-column: 1 / -1; grid-row: 2; }
   .row .price { grid-column: 2; grid-row: 1; align-self: start; }
@@ -360,8 +366,10 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
 <main>
   <div class="wrap">
 
-    <p class="min-note">Every order is <b>$5 minimum</b>. Mix anything to get there.</p>
-    <p class="min-note">Ordering 5 or more prints? <a href="#discounts"><b>Save up to 20%</b></a>.</p>
+    <div class="min-note">
+      <p>Every order is <b>$5 minimum</b>. Mix anything to get there.</p>
+      <p>Ordering 5 or more prints? <a href="#discounts"><b>Save up to 20%</b></a>.</p>
+    </div>
 
     <section class="cat" id="documents">
       <div class="cat-head"><h2>Documents</h2><p class="from">from <b>$1</b></p></div>
