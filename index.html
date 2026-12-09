@@ -215,6 +215,7 @@ main .wrap { padding-block: 24px 56px; }
 @media (min-width: 761px) {
   .pgrp-head h3 { font-size: 1.4rem; }
   .pgrp-head p { max-width: 62ch; }
+  .nl-d { display: block; } /* "Acid-free..." starts its own line on desktop */
   .plist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
   .plist .pcard { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 6px; padding: 18px 20px; }
   .plist .pcard:only-child { grid-column: 1 / -1; }
@@ -489,7 +490,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
           </div>
         </div>
         <div class="pgrp">
-          <div class="pgrp-head"><h3>Giclée papers</h3><p>Always 100% cotton, the highest standard in paper, for photography and fine art. Acid-free and made to museum standards, so prints last.</p></div>
+          <div class="pgrp-head"><h3>Giclée papers</h3><p>Always 100% cotton, the highest standard in paper, for photography and fine art. <span class="nl-d">Acid-free and made to museum standards, so prints last.</span></p></div>
           <div class="plist">
           <article class="pcard" id="cottonrag">
             <div class="pc-top has-badge"><span class="badge">Coming soon</span><span class="tag">Canson Platine</span><h4>Canson Infinity Platine Fibre Rag 310</h4></div>
@@ -506,7 +507,7 @@ footer .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; justify-cont
           </div>
         </div>
         <div class="pgrp">
-          <div class="pgrp-head"><h3>Fine papers</h3><p>Premium uncoated paper, the kind used for art books, invitations and stationery. Acid-free, so it lasts.</p></div>
+          <div class="pgrp-head"><h3>Fine papers</h3><p>Premium uncoated paper, the kind used for art books, invitations and stationery. <span class="nl-d">Acid-free, so it lasts.</span></p></div>
           <div class="plist">
           <article class="pcard" id="mohawk">
             <div class="pc-top"><h4>Mohawk Superfine Eggshell Text</h4><span class="tag">Mohawk Superfine</span></div>
